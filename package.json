@@ -1,0 +1,23 @@
+{
+  "name": "esiea-sprint1-final",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"vite --config vite.etudiant.config.js\" \"vite --config vite.scolarite.config.js\"",
+    "test": "concurrently \"npm test --prefix frontend-Etudiant\" \"npm test --prefix frontend-scolarite\"",
+    "test:coverage": "concurrently \"npm run test:coverage --prefix frontend-Etudiant\" \"npm run test:coverage --prefix frontend-scolarite\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.esiea.fr/massiani/webdev-2026-massianilouispaul-frersbenoit-boudokhanenidhal-mouafonzokoutourenader.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "supabase": "^2.104.0",
+    "vite": "^8.0.13"
+  }
+}

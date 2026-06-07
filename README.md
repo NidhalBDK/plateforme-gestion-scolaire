@@ -1,0 +1,44 @@
+# ESIEA — Plateforme d'inscription (Web Application Development)
+
+Projet en 2 frontends partageant un backend Supabase local (Docker) :
+- `frontend-Etudiant` — parcours d'inscription étudiant (6 étapes)
+- `frontend-scolarite` — back-office de traitement des dossiers
+- `supabase/` — schéma, migrations et configuration du backend local
+
+## Prérequis
+- Docker Desktop démarré
+- Node.js + npm
+
+## 1. Backend Supabase local
+```bash
+npx supabase start
+npx supabase db reset        # applique migrations/ + seed.sql
+```
+Récupère les clés affichées (`npx supabase status`).
+
+## 2. Variables d'environnement
+Dans chaque frontend, créer `.env.local` :
+```
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_ANON_KEY=<clé publishable de supabase status>
+SUPABASE_SERVICE_ROLE_KEY=<clé secret de supabase status>
+```
+
+## 3. Lancer les frontends
+```bash
+cd frontend-Etudiant   && npm install && npm run dev   # http://localhost:3000
+cd frontend-scolarite  && npm install && npm run dev   # http://localhost:3001
+```
+
+## Tests + couverture
+```bash
+npm run test            # Playwright
+npm run test:coverage   # avec instrumentation
+npm run coverage:report # rapport HTML dans coverage-report/
+```
+
+## Backend (supabase/migrations)
+- `0001_dossiers.sql`  — table des dossiers (partagée étudiant/scolarité) + RLS
+- `0002_messages.sql`  — chat temps réel (Realtime activé)
+- `0003_storage.sql`   — bucket de stockage des documents
+- `seed.sql`           — jeu de démonstration

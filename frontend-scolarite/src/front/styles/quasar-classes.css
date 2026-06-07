@@ -1,0 +1,65 @@
+/* quasar-classes.css
+   Extrait minimal des classes Quasar réellement utilisées (q-btn, q-card, q-field).
+   Évite d'embarquer tout le framework : seules les classes du projet sont reprises. */
+
+.q-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1.715em;
+  text-decoration: none;
+  text-align: center;
+  text-transform: uppercase;
+  outline: 0;
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 16px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  vertical-align: middle;
+  transition: box-shadow .3s cubic-bezier(.25,.8,.5,1);
+}
+.q-btn:hover { box-shadow: 0 1px 5px rgba(0,0,0,.2), 0 2px 2px rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12); }
+
+.q-btn--flat {
+  box-shadow: none;
+  background: transparent;
+}
+.q-btn--flat:hover { box-shadow: none; }
+
+.q-btn--round {
+  border-radius: 50%;
+  padding: 0;
+  min-width: 3em;
+  min-height: 3em;
+}
+
+.q-card {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 5px rgba(0,0,0,.2), 0 2px 2px rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12);
+  position: relative;
+  vertical-align: top;
+}
+
+.q-field {
+  position: relative;
+  font-size: 14px;
+}
+.q-field input,
+.q-field select,
+.q-field textarea {
+  width: 100%;
+  border: 1px solid #d0d7e2;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.q-field input:focus,
+.q-field select:focus,
+.q-field textarea:focus {
+  border-color: #1976d2;
+}

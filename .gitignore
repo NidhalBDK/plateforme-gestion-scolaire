@@ -1,0 +1,24 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+dist-etudiant/
+dist-scolarite/
+.vite/
+
+# Variables d'environnement — NE JAMAIS COMMITTER
+*.local
+.env.local
+.env.*.local
+
+# Coverage interne (données brutes) — mais on COMMITTE le rapport HTML (exigé par le sujet)
+.nyc_output/
+
+# Playwright
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
