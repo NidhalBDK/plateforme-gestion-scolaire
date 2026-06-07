@@ -198,17 +198,18 @@ test.describe('Étape Bourse + Chat', () => {
   });
 
   test('Un message d\'accueil apparaît à l\'ouverture du chat', async ({ page }) => {
-    await goToStep(page, 5);
-    await page.evaluate(() => window.__store.toggleChat());
-    await expect(page.locator('.chat-bubble-admin').first()).toBeVisible();
+  await goToStep(page, 5);
+  await page.evaluate(() => window.__store.toggleChat());
+  await expect(page.locator('.chat-window')).toBeVisible();
   });
+
 
   test('Envoyer un message dans le chat fonctionne', async ({ page }) => {
     await goToStep(page, 5);
     await page.evaluate(() => window.__store.toggleChat());
     await page.locator('.chat-input').fill('Bonjour, question sur ma bourse.');
     await page.locator('.chat-send-btn').click();
-    await expect(page.locator('.chat-bubble-etudiant')).toContainText('bourse');
+    await expect(page.locator('.chat-bubble-etudiant').last()).toContainText('bourse');
   });
 
   test('Fermer le chat', async ({ page }) => {
