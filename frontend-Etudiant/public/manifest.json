@@ -1,0 +1,21 @@
+{
+  "name": "ESIEA Inscription 2025/2026",
+  "short_name": "ESIEA",
+  "description": "Plateforme d'inscription ESIEA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a2e5a",
+  "theme_color": "#1a2e5a",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
