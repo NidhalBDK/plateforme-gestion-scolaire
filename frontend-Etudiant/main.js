@@ -81,3 +81,10 @@ autorun(() => {
     _currentTag = tag;
   }
 });
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('[PWA] Service Worker enregistré'))
+      .catch((err) => console.warn('[PWA] Échec enregistrement SW :', err));
+  });
+}
