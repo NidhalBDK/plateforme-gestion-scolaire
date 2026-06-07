@@ -1,7 +1,3 @@
-// src/front/subs/chat/ce-admin-chat-panel.js
-// Panneau de chat côté administration (Supabase Realtime).
-// L'agent échange en temps réel avec l'étudiant du dossier sélectionné.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

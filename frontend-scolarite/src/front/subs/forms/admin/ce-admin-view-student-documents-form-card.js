@@ -1,7 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-student-documents-form-card.js
-// Carte de gestion des documents de l'étudiant : valider / refuser / ajouter.
-// Persistance : store.validerDocument / refuserDocument / ajouterDocument → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

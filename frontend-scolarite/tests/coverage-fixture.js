@@ -1,9 +1,3 @@
-// tests/coverage-fixture.js
-// Fixture Playwright qui collecte la couverture Istanbul (window.__coverage__)
-// injectée par vite-plugin-istanbul, et l'écrit dans .nyc_output pour que NYC
-// puisse générer le rapport HTML (npm run coverage:report).
-// À utiliser à la place de l'import @playwright/test dans les specs.
-
 import { test as base, expect } from '@playwright/test';
 import { promises as fs } from 'fs';
 import path from 'path';

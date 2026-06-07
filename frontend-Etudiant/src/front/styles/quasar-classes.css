@@ -1,7 +1,3 @@
-/* quasar-classes.css
-   Extrait minimal des classes Quasar réellement utilisées (q-btn, q-card, q-field).
-   Évite d'embarquer tout le framework : seules les classes du projet sont reprises. */
-
 .q-btn {
   display: inline-flex;
   align-items: center;

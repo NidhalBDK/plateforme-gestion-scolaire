@@ -1,6 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-sponsor-documents-data-form-card.js
-// Carte des documents des responsables financiers du dossier.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

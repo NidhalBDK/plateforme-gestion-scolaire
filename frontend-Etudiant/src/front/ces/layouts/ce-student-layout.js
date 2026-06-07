@@ -1,12 +1,8 @@
-// src/front/ces/layouts/ce-student-layout.js
-// Layout principal des étapes étudiant (1 à 6).
-// Affiche la top nav bar et monte la bonne vue selon store.currentStep.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';
 
-// Table étape → template de la vue correspondante (pas d'unsafeHTML : montage explicite)
+// étape → vue correspondante
 const VIEW_BY_STEP = {
   1: html`<ce-student-admission-view></ce-student-admission-view>`,
   2: html`<ce-student-legalrep-data-view></ce-student-legalrep-data-view>`,

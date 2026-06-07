@@ -1,6 +1,3 @@
-// src/front/ces/views/admin-views/ce-admin-selected-student-documents-view.js
-// Sous-vue détail — onglet « Documents » : documents étudiant + documents responsables.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

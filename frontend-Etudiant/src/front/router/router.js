@@ -1,16 +1,11 @@
-// Routeur hash-based déclaratif.
-// La navigation principale passe par store.currentStep (MobX),
-// mais ce routeur permet aussi d'arriver sur une étape via une URL directe (#/coordonnees, etc.)
-
 class Router {
   constructor() {
-    this.routes = []; // Liste des routes enregistrées
+    this.routes = [];
     window.addEventListener('hashchange', () => this._handle());
     window.addEventListener('load', () => this._handle());
   }
 
-  // Enregistre une route : pattern (ex: '/coordonnees') → handler
-  // Supporte les paramètres dynamiques (:id, :slug...)
+  // enregistre une route : pattern → handler (supporte :param)
   on(pattern, handler) {
     const keys = [];
     const regex = new RegExp(
@@ -19,13 +14,12 @@ class Router {
         .replace(/\//g, '\\/') + '$'
     );
     this.routes.push({ regex, keys, handler });
-    return this; // Permet le chaînage : router.on(...).on(...)
+    return this; // chaînage possible
   }
 
-  // Navigation programmatique via le hash
   navigate(path) { window.location.hash = path; }
 
-  // Analyse le hash courant et exécute le handler de la première route qui correspond
+  // lit le hash et exécute le premier handler qui correspond
   _handle() {
     const path = window.location.hash.replace(/^#/, '') || '/';
     for (const r of this.routes) {

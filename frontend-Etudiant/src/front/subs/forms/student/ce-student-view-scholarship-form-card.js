@@ -1,7 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-scholarship-form-card.js
-// Formulaire de déclaration de bourse CROUS + réductions ESIEA.
-// Persistance : store.setBourse() → IndexedDB → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

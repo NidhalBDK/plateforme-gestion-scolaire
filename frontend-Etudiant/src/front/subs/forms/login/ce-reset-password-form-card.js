@@ -1,7 +1,3 @@
-// src/front/subs/forms/login/ce-reset-password-form-card.js
-// Formulaire de réinitialisation de mot de passe via Supabase Auth + Mailpit.
-// Envoie un email de reset via supabase.auth.resetPasswordForEmail().
-
 import { html, render } from 'lit-html';
 import { supabase } from '../../../../api/supabase.js';
 

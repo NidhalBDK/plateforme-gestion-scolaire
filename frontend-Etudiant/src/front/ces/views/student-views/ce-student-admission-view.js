@@ -1,6 +1,3 @@
-// src/front/ces/views/student-views/ce-student-admission-view.js
-// Vue étudiant — Admission — présentation du programme et documents à préparer.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';
@@ -52,4 +49,4 @@ export class CeStudentAdmissionView extends HTMLElement {
     `;
   }
 }
-customElements.define('ce-student-admission-view', CeStudentAdmissionView); 
+customElements.define('ce-student-admission-view', CeStudentAdmissionView);

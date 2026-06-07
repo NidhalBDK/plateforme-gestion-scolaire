@@ -1,7 +1,3 @@
-// src/front/subs/nav/ce-admin-top-header-bar.js
-// Bandeau supérieur du back-office : logo ESIEA + sélecteur de période académique.
-// Se met à jour via MobX autorun à chaque changement de store.periode.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

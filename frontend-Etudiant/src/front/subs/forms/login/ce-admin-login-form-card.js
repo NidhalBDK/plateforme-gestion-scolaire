@@ -1,8 +1,3 @@
-// src/front/subs/forms/login/ce-admin-login-form-card.js
-// Carte gauche du login : accès pour les étudiants déjà inscrits (réinscription)
-// via Office 365. Fonctionnalité à venir (SSO non encore disponible).
-// Reproduit fidèlement l'ancien design (classe .login-o365-btn pleine largeur).
-
 import { html, render } from 'lit-html';
 
 export class CeAdminLoginFormCard extends HTMLElement {

@@ -1,7 +1,3 @@
-// src/front/subs/forms/login/ce-student-login-form-card.js
-// Formulaire de connexion / création de compte pour l'étudiant.
-// Utilise Supabase Auth via le store. Persistance : IndexedDB après login.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

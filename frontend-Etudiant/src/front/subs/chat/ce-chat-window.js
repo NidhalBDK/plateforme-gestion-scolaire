@@ -1,8 +1,3 @@
-// src/front/subs/chat/ce-chat-window.js
-// Fenêtre de chat flottante entre l'étudiant et l'administration ESIEA.
-// Sprint 2 : réponse simulée (setTimeout). Sprint 3 : Supabase Realtime.
-// Persistance messages : store MobX (session courante).
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';
@@ -11,11 +6,10 @@ export class CeChatWindow extends HTMLElement {
   constructor() { super(); this._dispose = null; }
 
   connectedCallback() {
-this.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;z-index:1000;width:360px;';
+    this.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;z-index:1000;width:360px;';
 
     this._dispose = autorun(() => {
-      // Lecture des observables DANS l'autorun pour garantir le tracking MobX
-      // (la copie .slice() force la lecture de chaque élément et de la longueur).
+      // .slice() force la lecture de chaque élément pour le tracking MobX
       const ouvert = store.chatOuvert;
       const messages = store.chatMessages.slice();
       render(this._template(ouvert, messages), this);

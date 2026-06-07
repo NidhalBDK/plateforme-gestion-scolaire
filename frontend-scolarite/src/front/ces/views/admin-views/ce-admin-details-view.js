@@ -1,9 +1,3 @@
-// src/front/ces/views/admin-views/ce-admin-details-view.js
-// Conteneur de la vue détail d'un dossier : en-tête (nom + actions),
-// barre de résumé (statut/étape/paiement/bourses/docs) et zone d'onglet.
-// Monte la sous-vue correspondant à store.activeTab.
-// La barre d'onglets elle-même est le composant ce-admin-selected-student-view-detail-nav-bar.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

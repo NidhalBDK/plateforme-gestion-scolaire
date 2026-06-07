@@ -1,8 +1,3 @@
-// src/front/ces/layouts/ce-admin-details-layout.js
-// Layout de la vue détail d'un dossier.
-// Compose : sidebar verticale + header haut + vue détail (ce-admin-details-view).
-// La barre d'onglets du dossier est gérée à l'intérieur de la vue détail.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

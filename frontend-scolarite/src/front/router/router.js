@@ -1,8 +1,3 @@
-// src/front/router/router.js
-// Routeur hash déclaratif : chaque pattern RegExp met à jour store.currentPage.
-// Les routes protégées (dashboard/liste/detail) renvoient au login tant qu'aucun
-// utilisateur n'est connecté ; verifierSession() prend le relais pour l'auto-login.
-
 import { runInAction } from 'mobx';
 import { store } from '../store/store.js';
 

@@ -1,7 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-sponsor-document-upload-form-card.js
-// Upload des documents du premier responsable financier.
-// Persistance : store.enregistrerDocument('responsable', typeDoc, file).
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

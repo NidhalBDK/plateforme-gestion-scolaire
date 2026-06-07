@@ -1,8 +1,3 @@
-// src/front/subs/nav/ce-admin-views-vertical-tabs-nav-bar.js
-// Sidebar de navigation verticale du back-office scolarité.
-// Contient les icônes de navigation, l'avatar utilisateur et le bouton logout.
-// Se met à jour via MobX autorun à chaque changement de store.currentPage.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

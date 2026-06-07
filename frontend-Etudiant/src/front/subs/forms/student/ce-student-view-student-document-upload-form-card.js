@@ -1,8 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-student-document-upload-form-card.js
-// Upload des documents de l'étudiant : photo identité, carte identité, justificatifs.
-// Métadonnées → store MobX. Contenu binaire → IndexedDB (base64).
-// Persistance : store.enregistrerDocument('etudiant', typeDoc, file).
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

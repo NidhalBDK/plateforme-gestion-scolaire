@@ -1,6 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-sponsor-general-data-form-card.js
-// Carte des responsables financiers du dossier : liste avec nom, contact, profession.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

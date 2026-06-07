@@ -1,10 +1,5 @@
-// sw.js — Service Worker ESIEA Inscription
-// Cache les ressources statiques pour le mode offline (PWA Sprint 3).
-// Stratégie : Cache First pour les assets, Network First pour les requêtes API.
-
 const CACHE_NAME = 'esiea-scolarite-v1';
 
-// Ressources à mettre en cache au démarrage
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

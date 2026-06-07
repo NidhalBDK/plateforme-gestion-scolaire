@@ -1,7 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-student-general-data-form-card.js
-// Carte des informations générales de l'étudiant : identité, contact, adresse.
-// Éditable via modale 'infos'. Persistance : store.modifierDossier() → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun, runInAction } from 'mobx';
 import { store } from '../../../store/store.js';

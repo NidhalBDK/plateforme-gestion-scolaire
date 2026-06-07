@@ -1,8 +1,3 @@
-// src/front/subs/nav/ce-admin-selected-student-view-detail-nav-bar.js
-// Barre de navigation des onglets dans la vue de détail d'un dossier.
-// Affiche : Inscription / Informations générales / Comptabilité / Documents.
-// Badge rouge sur l'onglet Documents si des docs sont en attente.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

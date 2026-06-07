@@ -1,7 +1,3 @@
-// src/front/ces/views/ce-reset-password-view.js
-// Vue reset mot de passe.
-// Compose ce-reset-password-form-card.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

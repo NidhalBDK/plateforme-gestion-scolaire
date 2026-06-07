@@ -1,7 +1,3 @@
-// Store du back-office scolarité (pattern MobX : state, getters dérivés, actions).
-// Supabase fait foi ; un cache IndexedDB prend le relais hors-ligne, et un jeu
-// de démonstration s'affiche si rien n'est disponible.
-
 import { makeAutoObservable, runInAction } from 'mobx';
 import Localbase from 'localbase';
 import { supabase } from '../../api/supabase.js';

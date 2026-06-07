@@ -1,7 +1,3 @@
-// src/front/ces/views/ce-login-view-scolarite.js
-// Vue login du back-office scolarité : onglets connexion / création de compte.
-// Auth via Supabase (store.seConnecter / store.sInscrire).
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

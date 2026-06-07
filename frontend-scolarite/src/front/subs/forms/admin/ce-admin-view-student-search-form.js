@@ -1,7 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-student-search-form.js
-// Barre de recherche + filtres principaux + 11 checkboxes avancées.
-// Tous les filtres sont branchés sur le store via setSearch/setFilter/toggleFiltreAvance.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

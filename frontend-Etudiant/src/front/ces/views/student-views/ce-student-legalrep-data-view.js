@@ -1,10 +1,5 @@
-// src/front/ces/views/student-views/ce-student-legalrep-data-view.js
-// Vue étudiant — Coordonnées — données étudiant et tuteur légal.
-// Compose ce-student-view-student-data-form-card et ce-student-view-legalrep-data-form-card.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../../store/store.js';
 
 export class CeStudentLegalRepDataView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

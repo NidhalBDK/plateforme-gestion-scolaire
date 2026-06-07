@@ -1,4 +1,3 @@
-// playwright.config.js
 import { defineConfig, devices } from '@playwright/test';
 
 const withCoverage = process.env.VITE_COVERAGE === 'true';

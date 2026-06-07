@@ -1,10 +1,5 @@
-// src/front/ces/views/student-views/ce-scholarship-view.js
-// Vue étudiant — Bourse CROUS et réductions ESIEA.
-// Compose ce-student-view-scholarship-form-card et ce-chat-window.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../../store/store.js';
 
 export class CeScholarshipView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

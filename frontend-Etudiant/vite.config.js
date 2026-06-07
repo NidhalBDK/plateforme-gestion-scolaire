@@ -1,6 +1,3 @@
-// vite.config.js
-// Active l'instrumentation Istanbul si VITE_COVERAGE=true
-// pour la génération du rapport de couverture NYC après les tests Playwright.
 import { defineConfig } from 'vite';
 
 const plugins = [];

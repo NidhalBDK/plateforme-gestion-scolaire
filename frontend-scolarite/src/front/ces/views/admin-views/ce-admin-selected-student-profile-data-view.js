@@ -1,6 +1,3 @@
-// src/front/ces/views/admin-views/ce-admin-selected-student-profile-data-view.js
-// Sous-vue détail — onglet « Informations générales » : infos étudiant + responsables.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

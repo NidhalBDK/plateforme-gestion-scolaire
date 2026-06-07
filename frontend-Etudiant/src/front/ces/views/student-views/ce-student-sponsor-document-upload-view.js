@@ -1,11 +1,5 @@
-// src/front/ces/views/student-views/ce-student-sponsor-document-upload-view.js
-// Vue étudiant — Documents — upload pièces étudiant et responsable.
-// Compose ce-student-view-student-document-upload-form-card
-// et ce-student-view-sponsor-document-upload-form-card.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../../store/store.js';
 
 export class CeStudentSponsorDocumentUploadView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

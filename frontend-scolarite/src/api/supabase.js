@@ -1,7 +1,3 @@
-// src/api/supabase.js
-// Client Supabase partagé dans toute l'application.
-// Les clés sont lues depuis .env.local via import.meta.env (Vite)
-// pour ne jamais exposer de secrets dans le code source committé.
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL  = import.meta.env.VITE_SUPABASE_URL;

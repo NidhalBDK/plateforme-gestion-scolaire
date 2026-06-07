@@ -1,8 +1,3 @@
-// src/front/subs/nav/ce-student-views-top-nav-bar.js
-// Barre de navigation supérieure côté étudiant.
-// Affiche le logo ESIEA, le stepper des étapes et le bouton déconnexion.
-// Visible sur toutes les vues étudiant après login.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../store/store.js';

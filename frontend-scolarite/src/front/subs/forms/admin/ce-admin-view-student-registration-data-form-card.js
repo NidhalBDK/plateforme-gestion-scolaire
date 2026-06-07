@@ -1,8 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-student-registration-data-form-card.js
-// Carte « Inscription » : campus, programmes, boursier, visa + actions de statut.
-// Bouton MODIFIER → modale d'édition. Boutons Valider/Refuser → store.changerStatut.
-// Persistance : store.modifierDossier / changerStatut → état local puis Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun, runInAction } from 'mobx';
 import { store } from '../../../store/store.js';

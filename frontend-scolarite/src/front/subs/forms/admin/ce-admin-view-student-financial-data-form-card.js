@@ -1,6 +1,3 @@
-// src/front/subs/forms/admin/ce-admin-view-student-financial-data-form-card.js
-// Carte des informations financières : acompte, solde, bourses, réductions.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

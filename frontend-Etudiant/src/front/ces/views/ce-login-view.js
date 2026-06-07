@@ -1,10 +1,5 @@
-// src/front/ces/views/ce-login-view.js
-// Vue login étudiant.
-// Compose ce-student-login-form-card et ce-admin-login-form-card.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../store/store.js';
 
 export class CeLoginView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

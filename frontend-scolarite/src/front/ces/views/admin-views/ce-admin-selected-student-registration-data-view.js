@@ -1,6 +1,3 @@
-// src/front/ces/views/admin-views/ce-admin-selected-student-registration-data-view.js
-// Sous-vue détail — onglet « Inscription » : carte inscription + carte financière.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

@@ -1,7 +1,3 @@
-// src/front/ces/views/admin-views/ce-admin-dashboard-view.js
-// Vue tableau de bord : compteurs cliquables (computed du store) + outils d'export.
-// Composant bonus hors barème, conservé propre. Les compteurs sont des getters MobX.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

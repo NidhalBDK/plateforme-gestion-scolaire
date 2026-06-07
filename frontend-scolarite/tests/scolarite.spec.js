@@ -1,9 +1,3 @@
-// tests/scolarite.spec.js
-// Tests E2E Playwright du back-office scolarité.
-// L'authentification réelle Supabase n'est pas requise : on utilise le hook de test
-// store.__testLogin() (état connecté + données de démo) pour des tests déterministes,
-// indépendants de Docker et d'un compte agent pré-créé.
-
 import { test, expect } from './coverage-fixture.js';
 
 // Connexion déterministe via le hook de test exposé sur window.__store.

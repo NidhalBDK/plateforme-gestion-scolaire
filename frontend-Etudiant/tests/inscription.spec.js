@@ -1,13 +1,8 @@
-// tests/inscription.spec.js
-// Tests E2E Playwright de l'application d'inscription étudiante.
-// Login déterministe via window.__store.__testLogin(step) : pas de dépendance
-// à un compte Supabase réel ni à Docker. Chaque test repart d'un IndexedDB vide.
-
 import { test, expect } from './coverage-fixture.js';
 
 const BASE = 'http://localhost:3000';
 
-// Démarre proprement : vide IndexedDB puis recharge.
+// vide IndexedDB et recharge la page
 async function fresh(page) {
   await page.goto(BASE);
   await page.evaluate(() => indexedDB.deleteDatabase('esiea_inscription'));
@@ -15,7 +10,7 @@ async function fresh(page) {
   await page.waitForFunction(() => !!window.__store, null, { timeout: 10000 });
 }
 
-// Connexion déterministe + navigation à l'étape n.
+// login déterministe + navigation à l'étape n
 async function goToStep(page, n) {
   await fresh(page);
   await page.evaluate((step) => window.__store.__testLogin(step), n);
@@ -198,11 +193,10 @@ test.describe('Étape Bourse + Chat', () => {
   });
 
   test('Un message d\'accueil apparaît à l\'ouverture du chat', async ({ page }) => {
-  await goToStep(page, 5);
-  await page.evaluate(() => window.__store.toggleChat());
-  await expect(page.locator('.chat-window')).toBeVisible();
+    await goToStep(page, 5);
+    await page.evaluate(() => window.__store.toggleChat());
+    await expect(page.locator('.chat-window')).toBeVisible();
   });
-
 
   test('Envoyer un message dans le chat fonctionne', async ({ page }) => {
     await goToStep(page, 5);

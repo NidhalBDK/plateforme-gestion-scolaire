@@ -1,10 +1,5 @@
-// src/front/ces/views/student-views/ce-student-sponsor-data-view.js
-// Vue étudiant — Responsables financiers.
-// Compose ce-student-view-sponsor-data-form-card.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../../store/store.js';
 
 export class CeStudentSponsorDataView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

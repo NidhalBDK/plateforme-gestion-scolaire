@@ -1,10 +1,5 @@
-// src/front/ces/views/student-views/ce-confirmation-view.js
-// Vue étudiant — Confirmation — dossier complet.
-// Dernière étape, pas de bouton suivant.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
-import { store } from '../../../store/store.js';
 
 export class CeConfirmationView extends HTMLElement {
   constructor() { super(); this._dispose = null; }

@@ -1,29 +1,21 @@
-// Store global de l'application d'inscription (pattern MobX : state + actions).
-// Source de vérité de l'UI ; persiste en local (IndexedDB) et se synchronise
-// avec Supabase quand l'étudiant est connecté.
-
 import { makeAutoObservable, runInAction } from 'mobx';
 import Localbase from 'localbase';
 import { supabase } from '../../api/supabase.js';
 
-// Base locale : permet de retrouver son dossier même hors-ligne.
 const db = new Localbase('esiea_inscription');
 db.config.debug = false;
 
 class InscriptionStore {
-  currentStep = 0; // 0 = écran de connexion, 1 à 6 = étapes du dossier
-  user = null;     // compte Supabase connecté
+  currentStep = 0; // 0 = login, 1-6 = étapes dossier
+  user = null;
 
   setUser(user) {
     this.user = user;
   }
 
-  // Après connexion : on recharge le dossier local avant de choisir l'étape,
-  // pour reprendre là où l'étudiant s'était arrêté.
   async seConnecter(user) {
     this.setUser(user);
-    // Si le dossier local appartient à un autre compte, on repart de zéro
-    // pour ne pas afficher les données/documents de l'étudiant précédent.
+    // reset si le dossier local appartient à un autre compte
     await this._verifierProprietaire(user.id);
     await this._chargerDepuisIndexedDB();
     runInAction(() => {
@@ -31,19 +23,15 @@ class InscriptionStore {
     });
   }
 
-  // Vide le dossier local (données + documents) s'il appartient à un autre user.
   async _verifierProprietaire(userId) {
     try {
       const data = await db.collection('inscription').doc('dossier').get();
       if (data && data.ownerId && data.ownerId !== userId) {
         await this._reinitialiserDossier();
       }
-    } catch {
-      // Pas de dossier local : rien à vérifier.
-    }
+    } catch { /* pas de dossier local */ }
   }
 
-  // Remet le store et IndexedDB à l'état initial (nouveau dossier propre).
   async _reinitialiserDossier() {
     runInAction(() => {
       this.etudiant = {
@@ -72,14 +60,13 @@ class InscriptionStore {
     try { await db.collection('documents').delete(); } catch { /* déjà vide */ }
   }
 
-  // Pousse le dossier vers la table partagée (la scolarité lira ces mêmes lignes).
   async _syncSupabase() {
     const e = this.etudiant;
     const emailKey = e.emailPersonnel || this.user?.email;
-    if (!emailKey) return; // rien à envoyer tant qu'on n'a pas d'email
+    if (!emailKey) return;
 
     const payload = {
-      id:              this.user.id, // l'id du compte sert de clé du dossier
+      id:              this.user.id,
       email_personnel: emailKey,
       nom:             e.nomUsage,
       prenom:          e.prenom,
@@ -94,13 +81,13 @@ class InscriptionStore {
       boursier_crous:  this.bourse.beneficieCrous,
       responsables:    this.responsables,
       etape:           this.currentStep,
-      statut:          'en_attente', // c'est la scolarité qui validera ou refusera
+      statut:          'en_attente',
     };
 
     await supabase.from('dossiers').upsert(payload, { onConflict: 'id' });
   }
 
-  // Valeurs de départ du formulaire étudiant.
+  // état initial du formulaire étudiant
   etudiant = {
     civilite: 'M.',
     prenom: '',
@@ -128,8 +115,7 @@ class InscriptionStore {
   tuteurLegal = null;
   responsables = [];
 
-  // On ne garde ici que la fiche d'identité des documents ; le fichier lui-même
-  // vit dans IndexedDB (et sur Supabase Storage).
+  // fiche des documents (le fichier lui-même vit dans IndexedDB/Storage)
   documentsMetadata = {
     etudiant: {
       photoIdentite: null,
@@ -155,10 +141,10 @@ class InscriptionStore {
   chatOuvert = false;
   chatMessages = [];
   chatInputMessage = '';
-  _chatChannel = null;      // abonnement temps réel (hors MobX)
-  _idsAffiches = new Set(); // évite d'afficher deux fois le même message
+  _chatChannel = null;     // abonnement realtime, hors MobX
+  _idsAffiches = new Set(); // déduplication des messages
 
-  // Brouillon utilisé par la modale d'ajout/édition d'un responsable.
+  // brouillon modale responsable
   formResponsable = {
     civilite: 'Mme', prenom: '', nom: '', lienParente: 'Parent',
     profession: '', adresse: '', codePostal: '', ville: '', pays: 'FR',
@@ -173,7 +159,7 @@ class InscriptionStore {
     this._chargerDepuisIndexedDB();
   }
 
-  // --- Navigation entre les étapes ---
+  // --- Navigation ---
 
   etapeSuivante() {
     if (this.currentStep < 6) { this.currentStep++; this._sauvegarder(); }
@@ -187,7 +173,7 @@ class InscriptionStore {
     runInAction(() => { this.currentStep = n; });
   }
 
-  // --- Données étudiant ---
+  // --- Étudiant ---
 
   setEtudiant(champ, valeur) { this.etudiant[champ] = valeur; }
 
@@ -196,7 +182,7 @@ class InscriptionStore {
     this.fermerModal();
   }
 
-  // --- Tuteur légal (étudiant mineur) ---
+  // --- Tuteur légal ---
 
   supprimerTuteur() { this.tuteurLegal = null; this._sauvegarder(); }
 
@@ -206,7 +192,7 @@ class InscriptionStore {
     this._sauvegarder();
   }
 
-  // --- Responsables financiers ---
+  // --- Responsables ---
 
   ajouterResponsable(r) {
     this.responsables.push({ ...r, id: Date.now() });
@@ -226,8 +212,6 @@ class InscriptionStore {
 
   // --- Documents ---
 
-  // Enregistre un document : fiche dans le store, fichier en local, puis copie
-  // sur Supabase Storage. L'envoi distant ne bloque pas (l'app marche hors-ligne).
   async enregistrerDocument(cible, typeDoc, file) {
     const chemin = `${this._dossierId}/${cible}_${typeDoc}-${file.name}`;
     const metadata = {
@@ -237,20 +221,18 @@ class InscriptionStore {
     };
     this.documentsMetadata[cible][typeDoc] = metadata;
 
-    // Copie locale (toujours), pour l'offline.
+    // sauvegarde locale (offline)
     const contenu = await this._lireFichierEnBase64(file);
     await db.collection('documents').doc(`${cible}_${typeDoc}`).set({ metadata, contenu });
     await this._sauvegarder();
 
-    // Copie distante (au mieux).
+    // upload distant au mieux
     try {
       const { error } = await supabase.storage
         .from('documents')
         .upload(chemin, file, { upsert: true, contentType: file.type });
       if (error) throw error;
-    } catch {
-      // Tant pis pour la copie distante : le fichier reste en local.
-    }
+    } catch { /* fichier reste en local */ }
   }
 
   async supprimerDocument(cible, typeDoc) {
@@ -258,10 +240,9 @@ class InscriptionStore {
     this.documentsMetadata[cible][typeDoc] = null;
     try {
       await db.collection('documents').doc(`${cible}_${typeDoc}`).delete();
-    } catch { /* déjà absent en local */ }
+    } catch { /* déjà absent */ }
     await this._sauvegarder();
 
-    // On retire aussi la copie distante si elle existe.
     if (meta?.cheminStorage) {
       try {
         await supabase.storage.from('documents').remove([meta.cheminStorage]);
@@ -273,7 +254,7 @@ class InscriptionStore {
 
   setBourse(champ, valeur) { this.bourse[champ] = valeur; this._sauvegarder(); }
 
-  // --- Chat temps réel avec l'administration ---
+  // --- Chat ---
 
   async toggleChat() {
     this.chatOuvert = !this.chatOuvert;
@@ -288,10 +269,8 @@ class InscriptionStore {
   fermerChat() { this.chatOuvert = false; this._desabonnerChat(); }
   setChatInput(val) { this.chatInputMessage = val; }
 
-  // Le fil de discussion est identifié par l'id du dossier.
   get _dossierId() { return this.user?.id || 'anonyme'; }
 
-  // Charge l'historique, puis affiche un mot d'accueil si le fil est vide.
   async _chargerMessages() {
     try {
       const { data, error } = await supabase
@@ -308,9 +287,8 @@ class InscriptionStore {
           time: this._heure(m.created_at),
         }));
       });
-    } catch {
-      // Supabase indisponible : on continue avec un fil vide.
-    }
+    } catch { /* Supabase indisponible : fil vide */ }
+
     runInAction(() => {
       if (this.chatMessages.length === 0) {
         this.chatMessages.push({
@@ -322,7 +300,6 @@ class InscriptionStore {
     });
   }
 
-  // Écoute les nouveaux messages du dossier et les ajoute en direct.
   _abonnerChat() {
     if (this._chatChannel) return;
     const dossierId = this._dossierId;
@@ -349,12 +326,12 @@ class InscriptionStore {
     }
   }
 
-  // Affiche tout de suite le message envoyé, puis l'enregistre.
   async envoyerMessage() {
     const texte = this.chatInputMessage.trim();
     if (!texte) return;
     this.chatInputMessage = '';
 
+    // affichage immédiat avant confirmation Supabase
     runInAction(() => {
       this.chatMessages.push({ role: 'etudiant', message: texte, time: this._heure() });
     });
@@ -366,10 +343,8 @@ class InscriptionStore {
         .select()
         .single();
       if (error) throw error;
-      if (data?.id) this._idsAffiches.add(data.id); // ne pas le réafficher via le temps réel
-    } catch {
-      // Envoi distant raté : le message reste affiché localement.
-    }
+      if (data?.id) this._idsAffiches.add(data.id); // évite le doublon realtime
+    } catch { /* message reste affiché localement */ }
   }
 
   // --- Modale responsable ---
@@ -391,11 +366,10 @@ class InscriptionStore {
 
   fermerModal() { this.modalOuverte = null; this.indexResponsableEdit = null; }
 
-  // --- Persistance locale ---
+  // --- Persistance ---
 
-  // Enregistre tout le dossier en local, puis le synchronise si l'on est connecté.
-  // Le JSON.parse(JSON.stringify(...)) sert à retirer les proxys MobX avant stockage.
   async _sauvegarder() {
+    // JSON.parse/stringify pour retirer les proxys MobX avant stockage
     const data = JSON.parse(JSON.stringify({
       id: 'dossier',
       ownerId: this.user?.id || null,
@@ -417,7 +391,6 @@ class InscriptionStore {
     if (this.user) await this._syncSupabase();
   }
 
-  // Recharge le dossier sauvegardé (au démarrage ou après reconnexion).
   async _chargerDepuisIndexedDB() {
     try {
       const data = await db.collection('inscription').doc('dossier').get();
@@ -431,12 +404,10 @@ class InscriptionStore {
           if (data.bourse)            this.bourse            = { ...this.bourse, ...data.bourse };
         });
       }
-    } catch {
-      // Rien de sauvegardé encore : premier lancement.
-    }
+    } catch { /* premier lancement, rien à charger */ }
   }
 
-  // Convertit un fichier en texte base64 (pour le ranger dans IndexedDB).
+  // lit un fichier en base64 pour l'IndexedDB
   _lireFichierEnBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -446,12 +417,12 @@ class InscriptionStore {
     });
   }
 
-  // Petit utilitaire : heure « HH:MM » pour les messages du chat.
+  // "HH:MM" pour les bulles du chat
   _heure(date) {
     return new Date(date || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   }
 
-  // Raccourci réservé aux tests E2E : simule une connexion sans passer par Supabase.
+  // login simulé pour les tests E2E (sans Supabase)
   __testLogin(step = 1) {
     runInAction(() => {
       this.user = { id: 'test-user', email: 'etudiant.test@esiea.fr' };
@@ -462,7 +433,7 @@ class InscriptionStore {
 
 export const store = new InscriptionStore();
 
-// Accès au store depuis les tests automatisés.
+// expose le store aux tests Playwright
 if (typeof window !== 'undefined') {
   window.__store = store;
 }

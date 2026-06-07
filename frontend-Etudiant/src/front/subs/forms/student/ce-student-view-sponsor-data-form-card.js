@@ -1,8 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-sponsor-data-form-card.js
-// Liste des responsables financiers avec ajout/édition/suppression.
-// Chaque responsable est géré via modale dans le store.
-// Persistance : store.ajouterResponsable/modifierResponsable() → IndexedDB → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';
@@ -45,7 +40,6 @@ export class CeStudentViewSponsorDataFormCard extends HTMLElement {
         </div>
       </div>
 
-      <!-- Modale ajout / édition responsable financier (idx null = création) -->
       ${modal === 'responsable' ? html`
         <div class="modal-overlay" @click=${(ev) => ev.target.classList.contains('modal-overlay') && store.fermerModal()}>
           <div class="modal-box">

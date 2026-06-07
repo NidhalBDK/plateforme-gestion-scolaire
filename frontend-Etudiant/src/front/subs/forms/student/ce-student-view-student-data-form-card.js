@@ -1,8 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-student-data-form-card.js
-// Carte affichant les données personnelles de l'étudiant en lecture seule.
-// Le bouton Modifier ouvre la modale d'édition via store.ouvrirModal('etudiant').
-// Persistance : store.sauvegarderEtudiant() → IndexedDB → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';

@@ -1,8 +1,3 @@
-// src/front/subs/forms/student/ce-student-view-legalrep-data-form-card.js
-// Carte du tuteur légal — ajout/édition/suppression via modale.
-// Obligatoire pour les étudiants mineurs.
-// Persistance : store.sauvegarderTuteur() → IndexedDB → Supabase.
-
 import { html, render } from 'lit-html';
 import { autorun } from 'mobx';
 import { store } from '../../../store/store.js';
