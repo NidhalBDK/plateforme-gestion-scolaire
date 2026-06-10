@@ -1,23 +1,29 @@
 {
-  "name": "esiea-sprint1-final",
+  "name": "esiea-inscription",
   "version": "1.0.0",
-  "description": "",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"vite --config vite.etudiant.config.js\" \"vite --config vite.scolarite.config.js\"",
-    "test": "concurrently \"npm test --prefix frontend-Etudiant\" \"npm test --prefix frontend-scolarite\"",
-    "test:coverage": "concurrently \"npm run test:coverage --prefix frontend-Etudiant\" \"npm run test:coverage --prefix frontend-scolarite\""
+    "supabase:start": "supabase start",
+    "supabase:init": "supabase start && supabase db reset",
+    "dev": "concurrently \"supabase start\" \"wait-on tcp:54321 && supabase db reset\" \"vite --config vite.etudiant.config.js\" \"vite --config vite.scolarite.config.js\"",
+    "devmp": "concurrently \"supabase start\" \"wait-on tcp:54321 && supabase db reset\" \"vite --config vite.etudiant.config.js --mode mailpit\" \"vite --config vite.scolarite.config.js --mode mailpit\"",
+    "tacc": "concurrently --kill-others --success command-tests -n \"dev,tests\" \"npm run supabase:init && vite --config vite.etudiant.config.js --mode dev\" \"wait-on tcp:5173 tcp:54321 && npx rimraf coverage .nyc_output && playwright test e2e/ && nyc report\"",
+    "rmcc": "npx rimraf coverage .nyc_output"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://gitlab.esiea.fr/massiani/webdev-2026-massianilouispaul-frersbenoit-boudokhanenidhal-mouafonzokoutourenader.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "concurrently": "^9.2.1",
+    "nyc": "^18.0.0",
+    "open-cli": "^9.0.0",
     "supabase": "^2.104.0",
-    "vite": "^8.0.13"
+    "vite": "^8.0.13",
+    "vite-plugin-istanbul": "^8.0.0",
+    "wait-on": "^9.0.5"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.105.1",
+    "lit-html": "^3.2.0",
+    "localbase": "^0.7.7",
+    "mobx": "^6.13.0"
   }
 }

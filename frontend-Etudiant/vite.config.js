@@ -13,9 +13,9 @@ if (process.env.VITE_COVERAGE === 'true') {
 
 export default defineConfig({
   plugins,
-  root: '.',
+  root: 'frontend-Etudiant',
   build: { outDir: 'dist' },
-  server: { port: 3000, strictPort: true },
-  preview: { port: 3000 },
+  server: { port: 5173, strictPort: true },
+  preview: { port: 5173 },
   optimizeDeps: { include: ['localbase'] },
 });

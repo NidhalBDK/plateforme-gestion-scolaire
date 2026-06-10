@@ -13,9 +13,9 @@ if (process.env.VITE_COVERAGE === 'true') {
 
 export default defineConfig({
   plugins,
-  server: {
-    port: 3001,
-    strictPort: true,
-  },
-  preview: { port: 3001 },
+  root: 'frontend-scolarite',
+  build: { outDir: 'dist' },
+  server: { port: 5174, strictPort: true },
+  preview: { port: 5174 },
+  optimizeDeps: { include: ['localbase'] },
 });
