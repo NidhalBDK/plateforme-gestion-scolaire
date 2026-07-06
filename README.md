@@ -10,18 +10,7 @@ Application de gestion des inscriptions scolaires en 2 frontends partageant un b
 - **Frontend** : Vite + JavaScript, PWA (service worker, mode hors-ligne cache-first)
 - **Backend** : Supabase (PostgreSQL, Auth, Realtime, Storage) en local via Docker
 - **Tests** : Playwright (e2e + couverture instrumentée, rapports HTML)
-
-## Équipe
-- Massiani Louis-Paul
-- Frers Benoit
-- Boudokhane Nidhal
-- Mouafo Nzokou Touré Nader
-
-### Ma contribution (Boudokhane Nidhal)
-- Sprint 2 : chat temps réel fullstack (Realtime Supabase) et restructuration du projet
-- Sprint 3 : mise en place de la PWA (structure, service worker, mode hors-ligne) sur les deux frontends
-- Mise en place des rapports de couverture de tests (Playwright + instrumentation)
-- Adaptation finale du workflow (scripts, e2e, configuration des ports) et version finale du projet
+- 
 
 ## Prérequis
 - Docker Desktop démarré
