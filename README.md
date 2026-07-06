@@ -1,9 +1,27 @@
 # ESIEA — Plateforme d'inscription (Web Application Development)
 
-Projet en 2 frontends partageant un backend Supabase local (Docker) :
+Projet réalisé dans le cadre du cours *Web Application Development* (ESIEA, 2026).
+Application de gestion des inscriptions scolaires en 2 frontends partageant un backend Supabase local (Docker) :
 - `frontend-Etudiant` — parcours d'inscription étudiant (6 étapes)
 - `frontend-scolarite` — back-office de traitement des dossiers
 - `supabase/` — schéma, migrations et configuration du backend local
+
+## Stack technique
+- **Frontend** : Vite + JavaScript, PWA (service worker, mode hors-ligne cache-first)
+- **Backend** : Supabase (PostgreSQL, Auth, Realtime, Storage) en local via Docker
+- **Tests** : Playwright (e2e + couverture instrumentée, rapports HTML)
+
+## Équipe
+- Massiani Louis-Paul
+- Frers Benoit
+- Boudokhane Nidhal
+- Mouafo Nzokou Touré Nader
+
+### Ma contribution (Boudokhane Nidhal)
+- Sprint 2 : chat temps réel fullstack (Realtime Supabase) et restructuration du projet
+- Sprint 3 : mise en place de la PWA (structure, service worker, mode hors-ligne) sur les deux frontends
+- Mise en place des rapports de couverture de tests (Playwright + instrumentation)
+- Adaptation finale du workflow (scripts, e2e, configuration des ports) et version finale du projet
 
 ## Prérequis
 - Docker Desktop démarré
